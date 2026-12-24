@@ -1,0 +1,250 @@
+{
+  "checks": [
+    {
+      "name": "11 slides detected",
+      "ok": true,
+      "detail": "11"
+    },
+    {
+      "name": "cover is the initial slide",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "all local images loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Noto Serif SC available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Noto Sans SC available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Montserrat available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ArrowRight advances one slide",
+      "ok": true,
+      "detail": "{\"active\":1,\"hash\":\"#slide-2\"}"
+    },
+    {
+      "name": "ArrowLeft returns one slide",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "hash navigation reaches slide 8",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "name": "O opens the overview dialog",
+      "ok": true,
+      "detail": "{\"open\":true,\"count\":11,\"current\":7,\"firstTransform\":\"scale(0.170833)\"}"
+    },
+    {
+      "name": "overview lists all slides",
+      "ok": true,
+      "detail": "11"
+    },
+    {
+      "name": "overview highlights the active slide",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "name": "overview thumbnails are scaled",
+      "ok": true,
+      "detail": "scale(0.170833)"
+    },
+    {
+      "name": "O closes the overview dialog",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "N opens presenter notes",
+      "ok": true,
+      "detail": "{\"open\":true,\"title\":\"与通用 Harness 的优势：效率与 Token 用量\",\"page\":\"08 / 11\",\"bodyLength\":585}"
+    },
+    {
+      "name": "notes stay in sync while navigating",
+      "ok": true,
+      "detail": "{\"active\":8,\"title\":\"多 Agent 协作架构\",\"page\":\"09 / 11\"}"
+    },
+    {
+      "name": "N closes presenter notes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B opens blackout",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B closes blackout",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "End reaches the last slide",
+      "ok": true,
+      "detail": "{\"active\":10,\"count\":11,\"hash\":\"#slide-11\"}"
+    },
+    {
+      "name": "Home returns to the first slide",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "stage scales down to a 1280脳720 viewport",
+      "ok": true,
+      "detail": "{\"transform\":\"translate(-50%, -50%) scale(0.888889)\",\"inner\":[1280,720],\"stage\":{\"x\":0,\"y\":0,\"width\":1280,\"height\":720,\"top\":0,\"right\":1280,\"bottom\":720,\"left\":0}}"
+    },
+    {
+      "name": "stage scales to fit a 1024脳768 viewport",
+      "ok": true,
+      "detail": "{\"transform\":\"translate(-50%, -50%) scale(0.711111)\",\"inner\":[1024,768]}"
+    },
+    {
+      "name": "fullscreen button enters fullscreen",
+      "ok": null,
+      "skipped": true,
+      "detail": "headless Chrome did not grant Fullscreen API {\"on\":false,\"label\":\"进入全屏\",\"inner\":[1418,712]}"
+    },
+    {
+      "name": "no runtime exceptions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no console errors",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "console": [],
+  "slides": [
+    {
+      "n": 1,
+      "title": "Nota Harness",
+      "outer": [],
+      "clipped": []
+    },
+    {
+      "n": 2,
+      "title": "一个本地知识工作台",
+      "outer": [],
+      "clipped": []
+    },
+    {
+      "n": 3,
+      "title": "从材料到笔记",
+      "outer": [],
+      "clipped": []
+    },
+    {
+      "n": 4,
+      "title": "回看与修改",
+      "outer": [],
+      "clipped": []
+    },
+    {
+      "n": 5,
+      "title": "模板与 Skill",
+      "outer": [],
+      "clipped": []
+    },
+    {
+      "n": 6,
+      "title": "智能助手",
+      "outer": [],
+      "clipped": []
+    },
+    {
+      "n": 7,
+      "title": "多轮修订",
+      "outer": [],
+      "clipped": []
+    },
+    {
+      "n": 8,
+      "title": "与通用 Harness 的优势：效率与 Token 用量",
+      "outer": [],
+      "clipped": []
+    },
+    {
+      "n": 9,
+      "title": "多 Agent 协作架构",
+      "outer": [],
+      "clipped": []
+    },
+    {
+      "n": 10,
+      "title": "上下文如何管理",
+      "outer": [],
+      "clipped": []
+    },
+    {
+      "n": 11,
+      "title": "Agent 开发如同推动巨石的西西弗斯",
+      "outer": [],
+      "clipped": []
+    }
+  ],
+  "initial": {
+    "count": 11,
+    "active": 0,
+    "title": "01 / 11 · Nota Harness 产品与技术汇报",
+    "progress": "9.09091%",
+    "fonts": {
+      "serif": true,
+      "sans": true,
+      "montserrat": true
+    },
+    "missingImages": [],
+    "internalHash": ""
+  },
+  "scaled": {
+    "transform": "translate(-50%, -50%) scale(0.888889)",
+    "inner": [
+      1280,
+      720
+    ],
+    "stage": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 720,
+      "top": 0,
+      "right": 1280,
+      "bottom": 720,
+      "left": 0
+    }
+  },
+  "scaled2": {
+    "transform": "translate(-50%, -50%) scale(0.711111)",
+    "inner": [
+      1024,
+      768
+    ]
+  },
+  "fullscreen": {
+    "on": false,
+    "label": "进入全屏",
+    "inner": [
+      1418,
+      712
+    ]
+  }
+}

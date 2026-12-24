@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { margin:0; background:#12120f; color:#ded8ca; font:14px/1.4 Arial, sans-serif; }
+  .grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:18px; padding:24px; }
+  .cell { background:#1a1a16; border:1px solid #34332c; padding:8px; }
+  canvas { display:block; width:100%; aspect-ratio:760/454; background:#11110f; }
+  span { display:block; margin-top:6px; color:#9a9587; }
+</style>
+</head>
+<body>
+<div class="grid" id="grid"></div>
+<script src="../rhine-loop.js"></script>
+<script>
+  const times = [0, .08, .17, .25, .30, .36, .40, .45, .55, .65, .78, .90];
+  const grid = document.getElementById('grid');
+  const draw = window.NotaRhine.createLoopPainter;
+  for (const t of times) {
+    const el = document.createElement('div');
+    el.className = 'cell';
+    const c = document.createElement('canvas');
+    c.width = 760;
+    c.height = 454;
+    el.append(c);
+    const tag = document.createElement('span');
+    tag.textContent = `t=${t}`;
+    el.append(tag);
+    grid.append(el);
+    const ctx = c.getContext('2d');
+    draw(ctx)(t * window.NotaRhine.cycleMs, true);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151512">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Nota V5.5 产品与技术汇报：产品价值、功能全景、技术实现、工程现状与下一步建议。">
+  <title>Nota · 产品与技术汇报</title>
+  <link rel="icon" href="assets/nota.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage-frame">
+      <main id="stage" aria-label="Nota 产品与技术汇报">
+
+        <!-- 01 · Cover -->
+        <section class="slide slide--cover" data-title="把材料变成可核对的笔记" data-section="Nota · Product brief">
+          <div class="cover-left">
+            <header class="cover-top">
+              <span class="brandline" aria-label="Nota Knowledge OS">
+                <img src="assets/nota.svg" width="58" height="31" alt="">
+                <span class="wordmark"><b>NOTA</b><small>KNOWLEDGE OS</small></span>
+              </span>
+              <span class="cover-edition">Product &amp; technology brief<br>V5.5 · 当前副本</span>
+            </header>
+            <div class="cover-copy">
+              <p class="cover-kicker">A local knowledge workbench</p>
+              <h1>把材料变成<br><span class="accent">可核对的笔记</span></h1>
+              <p class="cover-sub">Nota 产品与技术汇报</p>
+              <div class="cover-meta">
+                <span>本地运行</span><i aria-hidden="true"></i>
+                <span>来源可追溯</span><i aria-hidden="true"></i>
+                <span>长任务可恢复</span>
+              </div>
+            </div>
+            <footer class="cover-foot">
+              <span>依据 Nota-harness 当前副本 · 内部汇报</span>
+              <span class="folio">01 / 13</span>
+            </footer>
+          </div>
+          <div class="cover-right" aria-hidden="true">
+            <div class="cover-art">
+              <img src="assets/continuum.webp" width="1664" height="832" alt="">
+              <span class="dot"></span>
+            </div>
+            <div class="cover-caption">
+              <span>source</span>
+              <span>evidence</span>
+              <span>knowledge</span>
+            </div>
+          </div>
+          <div class="slide-notes" hidden>
+            <p><strong>开场：</strong>今天用大约十三到十四分钟，回答两个问题：Nota 解决什么问题，以及它靠什么实现。</p>
+            <ul>
+              <li>先给判断：Nota 不是另一个摘要工具，而是把证据、调度和恢复放进生成流程的本地知识工作台。</li>
+              <li>汇报分为产品、技术、判断三段；每段都只保留能支撑结论的内容。</li>
+              <li>演示假设：面向产品与技术团队，16:9 屏幕，浏览器离线播放，约 13–14 分钟。</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 02 · The trust gap -->
+        <section class="slide slide--problem" data-title="摘要越来越容易，可信的知识没有变容易" data-section="Product · The trust gap" hidden>
+          <div class="slide__top">
+            <span class="section-label">01 / Product · The trust gap</span>
+            <span class="folio">02 / 13</span>
+          </div>
+          <div class="problem-grid">
+            <div class="problem-copy">
+              <p class="kicker">The trust gap</p>
+              <h2 class="title">摘要越来越容易，<br><span class="fine">可信的知识没有变容易。</span></h2>
+              <p class="lede">学习材料真正缺的，不是再一次生成，而是一条能被回查、<span class="nowrap">修订</span>和继续使用的知识路径。</p>
+              <div class="insight">
+                <span class="small-label">Nota's bet</span>
+                <p>把证据、调度和恢复，放进写作流程本身。</p>
+              </div>
+            </div>
+            <ol class="problem-list" aria-label="三个断点">
+              <li>
+                <span>01</span>
+                <div>
+                  <h3>依据不在正文里</h3>
+                  <p>表面流畅，但很难回答：这句话从哪里来？条件有没有被保留？</p>
+                </div>
+              </li>
+              <li>
+                <span>02</span>
+                <div>
+                  <h3>多模态不共享结构</h3>
+                  <p>PDF、课件、图和录音各有定位方式；材料越多，结构越容易散。</p>
+                </div>
+              </li>
+              <li>
+                <span>03</span>
+                <div>
+                  <h3>长任务经不起失败</h3>
+                  <p>一次中断，可能带来重做、重复调用，甚至覆盖已完成的手工修改。</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="slide-notes" hidden>
+            <p><strong>为什么不是“再做一个摘要工具”：</strong>摘要解决的是快速浏览，学习材料真正需要的是后续还能核对、修订和复用。</p>
+            <ul>
+              <li>第一道断点：生成流畅，但读者无法从结论回到原文页码、图框或录音时间。</li>
+              <li>第二道断点：多模态材料各自独立，缺少一套共享的证据模型。</li>
+              <li>第三道断点：长任务失败后反复重做，甚至重复产生模型费用。</li>
+              <li>Nota 的产品选择，是把这三件事作为系统的一等能力，而不是给模型加一句“请引用来源”。</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 03 · Product snapshot -->
+        <section class="slide slide--snapshot" data-title="一个本地知识工作台" data-section="Product · Snapshot" hidden>
+          <div class="slide__top">
+            <span class="section-label">01 / Product · Snapshot</span>
+            <span class="folio">03 / 13</span>
+          </div>
+          <header class="section-head">
+            <h2 class="title">一个本地知识工作台，<br><span class="fine">把材料接成可追溯的笔记。</span></h2>
+          </header>
+          <div class="glance">
+            <section class="io-panel" aria-label="支持的输入">
+              <div class="io-panel__title">
+                <span class="small-label">Input</span>
+                <span>可组合的材料</span>
+              </div>
+              <ul class="io-list">
+                <li class="io-item">
+                  <h3>文档</h3>
+                  <p>PDF · DOCX · PPTX · TXT · Markdown</p>
+                </li>
+                <li class="io-item">
+                  <h3>图像</h3>
+                  <p>JPG · PNG · WebP · BMP · TIFF</p>
+                </li>
+                <li class="io-item">
+                  <h3>录音</h3>
+                  <p>WAV · MP3 · M4A · FLAC · AAC · OGG</p>
+                </li>
+              </ul>
+            </section>
+            <div class="glance-core" aria-hidden="true">
+              <div class="core-ring"><img src="assets/nota.svg" alt=""></div>
+              <p class="core-caption">Local workbench<br>127.0.0.1</p>
+            </div>
+            <section class="io-panel" aria-label="可继续使用的产物">
+              <div class="io-panel__title">
+                <span class="small-label">Output</span>
+                <span>可继续使用的产物</span>
+              </div>
+              <ul class="io-list">
+                <li class="io-item">
+                  <h3>笔记</h3>
+                  <p>分层正文 · 来源标注 · 配图</p>
+                </li>
+                <li class="io-item">
+                  <h3>知识</h3>
+                  <p>知识卡 · 公式 · 实验 · 复习题</p>
+                </li>
+                <li class="io-item">
+                  <h3>交付</h3>
+                  <p>HTML · PDF · Markdown · ZIP · 逐字稿</p>
+                </li>
+              </ul>
+            </section>
+          </div>
+          <footer class="glance-strip">
+            <span class="small-label">Built for</span>
+            <div class="scenario-list" aria-label="适用场景">
+              <b>课程笔记</b><i aria-hidden="true"></i><b>论文阅读</b><i aria-hidden="true"></i><b>教材习题</b><i aria-hidden="true"></i><b>会议纪要</b>
+            </div>
+            <span class="small-label">V5.5</span>
+          </footer>
+          <div class="slide-notes" hidden>
+            <p><strong>产品一句话：</strong>Nota 是一个本地运行的知识工作台，用一条证据链把材料、结构化知识和可编辑笔记接起来。</p>
+            <ul>
+              <li>输入不要求先整理：文档、图像和录音可以在同一次任务里组合。</li>
+              <li>输出不只是一份正文：它还包括可回查的来源、知识卡与复习题，以及多种交付格式。</li>
+              <li>当前副本默认在 127.0.0.1 运行；模型与 ASR 调用会发往用户配置的外部服务。</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 04 · From materials -->
+        <section class="slide slide--feature slide--from-materials" data-title="从材料到笔记" data-section="Product · Generate" hidden>
+          <div class="slide__top">
+            <span class="section-label">01 / Product · Generate</span>
+            <span class="folio">04 / 13</span>
+          </div>
+          <header class="section-head">
+            <h2 class="title">从材料到笔记</h2>
+            <p class="head-note">文档、图片、文本和录音一起进入；<br>输出分层、可读的笔记。</p>
+          </header>
+          <div class="feature-flow">
+            <figure class="feature-shot">
+              <figcaption><span>Input</span>多模态材料</figcaption>
+              <img src="assets/ui/workbench.webp" width="1600" height="900" alt="Nota 工作台：上传材料与生成入口">
+            </figure>
+            <div class="feature-flow__arrow" aria-hidden="true"><b>→</b><span>生成</span></div>
+            <figure class="feature-shot">
+              <figcaption><span>Output</span>分层笔记</figcaption>
+              <img src="assets/ui/note-reader.webp" width="1600" height="900" alt="Nota 笔记阅读页：目录、正文、来源标注与待核对项">
+            </figure>
+          </div>
+          <footer class="feature-punch">
+            <span class="small-label">Progressive</span>
+            <p>渐进式生成：已经生成的部分先渲染，边生成边阅读。</p>
+          </footer>
+          <div class="slide-notes" hidden>
+            <p><strong>两大能力：</strong>原始材料进入，生成一份分层、可读的笔记；已经生成的部分提前渲染。</p>
+            <ul>
+              <li>输入不要求先整理成纯文本：文档、图片、文本和录音可以在同一次任务里组合。</li>
+              <li>输出不是一段摘要，而是带目录、正文、配图、公式和待核对项的笔记。</li>
+              <li>渐进式生成本质上是流式的阅读体验：用户不必等到全篇完成才看到内容。</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 05 · Read and revise -->
+        <section class="slide slide--feature slide--revise" data-title="回看与修改" data-section="Product · Read & revise" hidden>
+          <div class="slide__top">
+            <span class="section-label">01 / Product · Read &amp; revise</span>
+            <span class="folio">05 / 13</span>
+          </div>
+          <header class="section-head">
+            <h2 class="title">回看与修改</h2>
+            <p class="head-note">出处回到原文，修改回到版本；每一步都能看见。</p>
+          </header>
+          <div class="revise-layout">
+            <figure class="revise-shot">
+              <img src="assets/ui/compare.webp" width="1600" height="900" alt="Nota 对照阅读：左侧原始 PDF 选区，右侧笔记">
+              <figcaption>对照阅读：左侧原始材料，右侧笔记；当前副本实拍。</figcaption>
+            </figure>
+            <div class="revise-copy">
+              <article class="revise-feature">
+                <span class="small-label">01 / Trace</span>
+                <h3>图文回溯 · 对照原材料</h3>
+                <p>正文和配图能回到原页、原图或录音时间，并与原材料并排查看。</p>
+              </article>
+              <article class="revise-feature">
+                <span class="small-label">02 / Revise</span>
+                <h3>模型生成 / 对话修订 / 手动修改</h3>
+                <p>每次修改留下新版本，可对比、可恢复。</p>
+              </article>
+            </div>
+          </div>
+          <div class="slide-notes" hidden>
+            <p><strong>回看与修改，是同一份笔记的两个方向。</strong></p>
+            <ul>
+              <li>回看：正文、配图和录音都能回到出处；左侧原始材料与右侧笔记并排显示，方便核对。</li>
+              <li>修改：模型初次生成、对话修订、手动修改都会留下版本；旧版本可对比、可恢复。</li>
+              <li>这一页的截图来自当前副本的“对照阅读”；不是示意图。</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 06 · Templates and skills -->
+        <section class="slide slide--feature slide--methods" data-title="模板与 Skill" data-section="Product · Method assets" hidden>
+          <div class="slide__top">
+            <span class="section-label">01 / Product · Method assets</span>
+            <span class="folio">06 / 13</span>
+          </div>
+          <header class="section-head">
+            <h2 class="title">模板与 Skill</h2>
+            <p class="head-note">写法与做法，都变成可复用的方法资产。</p>
+          </header>
+          <div class="method-duo">
+            <article class="method-card">
+              <figure class="method-card__image">
+                <img src="assets/ui/templates.webp" width="1600" height="900" alt="Nota 模板模块：模板目录、结构编辑与样稿预览">
+              </figure>
+              <div class="method-card__copy">
+                <span class="small-label">Templates</span>
+                <h3>模板学习</h3>
+                <p>手动编辑新模板，或导入材料 + 成品笔记，让系统学习写作偏好。</p>
+                <small>1–6 组样本 · 试写确认后进入模板库</small>
+              </div>
+            </article>
+            <article class="method-card">
+              <figure class="method-card__image">
+                <img src="assets/ui/skills.webp" width="1600" height="900" alt="Nota 技能库：技能目录、技能概览与技能试算">
+              </figure>
+              <div class="method-card__copy">
+                <span class="small-label">Skills</span>
+                <h3>Skill 模块</h3>
+                <p>新建、导入、拆分、组合；按范围和阶段生效。</p>
+                <small>主编按节选用 · 每节最多 8 个</small>
+              </div>
+            </article>
+          </div>
+          <div class="slide-notes" hidden>
+            <p><strong>模板复用“长成什么样”，Skill 复用“怎么做”。</strong></p>
+            <ul>
+              <li>模板：可以手动编辑，也可以从 1–6 组材料与成品样本中学习；本机统计为主，试写一节确认后再入库。</li>
+              <li>Skill：可从提示词或 Markdown 导入，先本机拆分，确认后才用模型拆分；可组合、可限定范围，主编按节选用。</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 07 · Assistant -->
+        <section class="slide slide--assistant" data-title="智能助手" data-section="Product · Assistant" hidden>
+          <div class="slide__top">
+            <span class="section-label">01 / Product · Assistant</span>
+            <span class="folio">07 / 13</span>
+          </div>
+          <header class="section-head">
+            <h2 class="title">智能助手</h2>
+            <p class="head-note">从工作台右下角的入口进入；<br>本机查系统，写作模型动笔。</p>
+          </header>
+          <div class="assistant-view">
+            <div class="assistant-context">
+              <figure class="assistant-context__frame">
+                <img src="assets/ui/workbench-entry.webp" width="2549" height="1403" alt="Nota 工作台界面，右下角有智能助手入口">
+                <div class="assistant-lens" aria-hidden="true"></div>
+              </figure>
+            </div>
+            <figure class="assistant-panel-shot">
+              <img src="assets/ui/assistant-full.webp" width="694" height="1156" alt="Nota 智能助手完整界面：本机与写作模型模式">
+              <figcaption>打开后的智能助手界面</figcaption>
+            </figure>
+          </div>
+          <footer class="assistant-abilities" aria-label="智能助手能力">
+            <div class="assistant-ability">
+              <span class="assistant-ability__no">01</span>
+              <div>
+                <h3>了解系统操作</h3>
+                <p>页面、记录与只读诊断</p>
+              </div>
+            </div>
+            <div class="assistant-ability">
+              <span class="assistant-ability__no">02</span>
+              <div>
+                <h3>分析运行报错</h3>
+                <p>当前阶段与失败原因</p>
+              </div>
+            </div>
+            <div class="assistant-ability">
+              <span class="assistant-ability__no">03</span>
+              <div>
+                <h3>辅助写笔记</h3>
+                <p>写作模型模式下的问答、起草与修改</p>
+              </div>
+            </div>
+            <div class="assistant-ability">
+              <span class="assistant-ability__no">04</span>
+              <div>
+                <h3>编辑模板 / 创建 Skill</h3>
+                <p>先成草稿，确认后保存</p>
+              </div>
+            </div>
+          </footer>
+          <div class="slide-notes" hidden>
+            <p><strong>从工作台右下角进入智能助手。</strong>左图保留入口位置，放大镜圈出入口，右图是打开后的完整界面。</p>
+            <ul>
+              <li>本机：了解系统操作，读取页面、记录与运行诊断，帮助你分析报错。</li>
+              <li>写作模型：辅助编写笔记、编辑模板、创建 Skill；工具先形成草稿，不自动改文件。</li>
+              <li>边界：提问和草稿只有在用户选择写作模型时才发送；保存或应用修改仍需要确认。</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 08 · Multi-round revision -->
+        <section class="slide slide--lifecycle slide--revise-draft" data-title="多轮修订" data-section="Product · Revise" hidden>
+          <div class="slide__top">
+            <span class="section-label">01 / Product · Revise</span>
+            <span class="folio">08 / 13</span>
+          </div>
+          <header class="section-head">
+            <h2 class="title">多轮修订</h2>
+            <p class="head-note">对话修订、手动改字、手动改图，<br>每一步都留下新版本。</p>
+          </header>
+          <div class="edit-layout">
+            <section class="version-panel" aria-label="版本历史">
+              <div class="version-panel__top">
+                <span class="small-label">Version stack</span>
+                <span class="small-label">版本示意</span>
+              </div>
+              <div class="version-list">
+                <div class="version-row version-row--current">
+                  <span class="version-row__v">v3</span>
+                  <div class="version-row__main">
+                    <b>手动编辑</b>
+                    <span>改字、改图；保留旧版，只提交当前章节</span>
+                  </div>
+                  <span class="version-row__tag">Current</span>
+                </div>
+                <div class="version-row">
+                  <span class="version-row__v">v2</span>
+                  <div class="version-row__main">
+                    <b>对话修订</b>
+                    <span>只改指定章节，其余内容保留</span>
+                  </div>
+                  <span class="version-row__tag">Revise</span>
+                </div>
+                <div class="version-row">
+                  <span class="version-row__v">v1</span>
+                  <div class="version-row__main">
+                    <b>初次成稿</b>
+                    <span>生成完成后保存为不可变版本</span>
+                  </div>
+                  <span class="version-row__tag">Base</span>
+                </div>
+              </div>
+              <p class="version-note"><strong>恢复旧版本 = 创建一个新版本。</strong>历史版本不会被覆盖，可继续做 diff、导出或再修订。</p>
+            </section>
+            <figure class="edit-shot">
+              <div class="edit-shot__canvas">
+                <img src="assets/ui/figure-review.webp" width="1588" height="1292" alt="Nota 插图校对界面：选择原始页面、替换图片并编辑图题">
+              </div>
+              <figcaption>插图校对：重新框选原页、替换图片、编辑图题；原页保留。</figcaption>
+            </figure>
+          </div>
+          <div class="slide-notes" hidden>
+            <p><strong>初稿之后：</strong>对话修订、手动改字和手动改图，都会产生可追踪的新版本。</p>
+            <ul>
+              <li>对话修订只改指定章节，其余内容保留；手动编辑可以改字，也可以在插图校对里改图。</li>
+              <li>插图校对支持从原页重新选图、更换插图、编辑图题；新增或更换插图会生成新版本并保留原页。</li>
+              <li>恢复旧版本不会覆盖历史，而是创建另一个新版本；旧版始终可以对比。</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 09 · Comparison experiment -->
+        <section class="slide slide--compare" data-title="与通用 Harness 的优势：效率与 Token 用量" data-section="Product · Experiment" hidden>
+          <div class="slide__top">
+            <span class="section-label">01 / Product · Experiment</span>
+            <span class="folio">09 / 13</span>
+          </div>
+          <header class="section-head">
+            <h2 class="title">与通用 Harness 的优势：<br><span class="fine">效率与 Token 用量。</span></h2>
+            <p class="head-note">同一份资料、无提示词、单次运行。</p>
+          </header>
+          <div class="compare-layout">
+            <div class="compare-main">
+              <div class="compare-grid">
+                <article class="compare-card compare-card--nota" aria-label="Nota">
+                  <div class="compare-brand">
+                    <img src="assets/icons/nota.png" width="256" height="256" alt="Nota">
+                  </div>
+                  <p class="compare-model">GPT 6.3 Astra-Mid + DeepSeek V4.1 Flash-High</p>
+                  <div class="compare-metrics">
+                    <div class="compare-metric"><span>Token</span><strong>557,338</strong></div>
+                    <div class="compare-metric"><span>交付</span><strong>6:28 / 9:02</strong><small>首个可读稿 / 终稿</small></div>
+                    <div class="compare-metric compare-metric--score"><span>质量总分</span><strong>84<small>/ 100</small></strong></div>
+                  </div>
+                </article>
+                <article class="compare-card compare-card--codex" aria-label="Codex">
+                  <div class="compare-brand">
+                    <img src="assets/icons/openai.svg" width="16" height="16" alt="OpenAI（Codex）">
+                  </div>
+                  <p class="compare-model">GPT 6.3 Astra-Ultra</p>
+                  <div class="compare-metrics">
+                    <div class="compare-metric"><span>Token</span><strong>1,909,817</strong></div>
+                    <div class="compare-metric"><span>交付</span><strong>20:08</strong></div>
+                    <div class="compare-metric compare-metric--score"><span>质量总分</span><strong>88<small>/ 100</small></strong></div>
+                  </div>
+                </article>
+                <article class="compare-card compare-card--dsh" aria-label="DeepSeek Harness">
+                  <div class="compare-brand">
+                    <img src="assets/icons/dsh.png" width="512" height="512" alt="DeepSeek Harness">
+                  </div>
+                  <p class="compare-model">DeepSeek V4.1 Flash-High</p>
+                  <div class="compare-metrics">
+                    <div class="compare-metric"><span>Token</span><strong>12,774,989</strong></div>
+                    <div class="compare-metric"><span>交付</span><strong>9:36</strong></div>
+                    <div class="compare-metric compare-metric--score"><span>质量总分</span><strong>82<small>/ 100</small></strong></div>
+                  </div>
+                </article>
+              </div>
+              <div class="compare-read">
+                <span class="small-label">Read</span>
+                <p>效率看 Nota，总分看 Codex；评分由 Claude 单次给出。</p>
+              </div>
+              <footer class="compare-foot">条件：同一份资料、无提示词、单次运行；模型组合不同，token 为各系统自报，质量分为文件中记录的 Claude 单次评分；非严格 benchmark。原始记录：<span class="mono">references/token-and-time.txt</span>。</footer>
+            </div>
+            <aside class="compare-judge" aria-label="Claude 单次评分">
+              <div class="judge-label">
+                <span class="small-label">Scored by</span>
+                <span>Claude 单次评分</span>
+              </div>
+              <div class="judge-figure">
+                <img class="judge-portrait" src="assets/claude-girl.webp" width="902" height="1643" alt="Claude 娘插画，表示评分由 Claude 给出">
+              </div>
+            </aside>
+          </div>
+          <div class="slide-notes" hidden>
+            <p><strong>这是一次对照观察，不是严格基准。</strong>同一份资料、无提示词；三个系统各自使用不同的模型组合与运行方式。</p>
+            <ul>
+              <li>Efficiency：Nota 557,338 tokens、6:28 首个可读草稿、9:02 终稿；Codex 1,909,817 tokens、20:08；DeepSeek Harness 12,774,989 tokens、9:36。</li>
+              <li>Nota 的 token 约为 Codex 的 29.2%、DeepSeek Harness 的 4.4%；终稿时间快于 Codex，也略快于 DeepSeek Harness。</li>
+              <li>Quality：原始文件中的 A=Codex、B=Nota、C=DeepSeek Harness；本页已按系统名重排。总分 Codex 88 / Nota 84 / DeepSeek Harness 82；五个维度为准确性 24/24/19、覆盖度 18/16/19、讲解深度 21/23/18、可读性 11/14/12、复习实用性 10/11/14。</li>
+              <li>读法：Nota 的强项是 token 与首个可读草稿；可读性与复习实用性仍是短板。页面只保留 token、时间和质量总分，五个维度的明细留在讲稿和原始记录里。</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 10 · Multi-agent architecture -->
+        <section class="slide slide--dark slide--agents" data-title="多 Agent 协作架构" data-section="Engineering · Multi-agent" hidden>
+          <div class="slide__top">
+            <span class="section-label">02 / Engineering · Multi-agent</span>
+            <span class="folio">10 / 13</span>
+          </div>
+          <header class="section-head">
+            <h2 class="title">多 Agent 协作架构</h2>
+            <p class="head-note">不是自由对话：主 Agent 调度，角色 Agent 只做窄任务；<br>同一模型可复用，边界靠提示、工具与输出契约。</p>
+          </header>
+          <div class="agents-board" aria-label="多 Agent 协作架构图">
+            <svg class="agents-wires" viewBox="0 0 1284 552" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <marker id="agents-arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#f26a00"></path></marker>
+                <marker id="agents-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#7cc3c7"></path></marker>
+                <marker id="agents-arrow-soft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#bdb5a6"></path></marker>
+              </defs>
+              <path class="agent-wire agent-wire--teal" d="M172 30 H212" marker-end="url(#agents-arrow-teal)"></path>
+              <path class="agent-wire agent-wire--teal" d="M382 30 H422" marker-end="url(#agents-arrow-teal)"></path>
+              <path class="agent-wire agent-wire--teal" d="M602 30 H642" marker-end="url(#agents-arrow-teal)"></path>
+              <path class="agent-wire agent-wire--teal" d="M802 30 H842" marker-end="url(#agents-arrow-teal)"></path>
+              <path class="agent-wire agent-wire--orange" d="M1044 60 V80 Q1044 84 1040 84 H163 Q159 84 159 88 V108" marker-end="url(#agents-arrow-orange)"></path>
+              <text class="wire-label" x="600" y="77">读取任务板 / 风险</text>
+              <path class="agent-wire agent-wire--orange" d="M318 150 H352" marker-start="url(#agents-arrow-orange)" marker-end="url(#agents-arrow-orange)"></path>
+              <path class="agent-wire agent-wire--teal agent-wire--dash" d="M640 184 H675" marker-end="url(#agents-arrow-teal)"></path>
+              <path class="agent-wire agent-wire--teal agent-wire--dash" d="M895 184 H930" marker-end="url(#agents-arrow-teal)"></path>
+              <path class="agent-wire agent-wire--orange agent-wire--dash" d="M1080 248 V286 Q1080 290 1076 290 H514 Q510 290 510 286 V248" marker-end="url(#agents-arrow-orange)"></path>
+              <text class="wire-label" x="795" y="311" text-anchor="middle">发现问题 → 返修 → 复核（≤1 轮）</text>
+              <path class="agent-wire agent-wire--soft" d="M818 354 V376" marker-end="url(#agents-arrow-soft)"></path>
+              <path class="agent-wire agent-wire--orange agent-wire--dash" d="M352 422 H318" marker-end="url(#agents-arrow-orange)"></path>
+            </svg>
+
+            <section class="agent-cluster" style="left:352px;top:108px;width:932px;height:246px" aria-hidden="true"></section>
+            <div class="agent-cluster-head" style="left:368px;top:116px;width:900px">
+              <span class="agent-node__label">Execution graph</span>
+              <strong>章节 / 单元执行</strong>
+              <span class="agent-chip">generic / learning</span>
+              <span class="agent-chip">并发 ≤ 3</span>
+            </div>
+
+            <div class="agent-node agent-node--data agent-node--compact" style="left:0;top:0;width:172px;height:60px">
+              <span class="agent-node__label">Local evidence</span>
+              <strong>SourceBlock</strong>
+              <small>页码 · 时间 · bbox</small>
+            </div>
+            <div class="agent-node agent-node--role agent-node--compact" style="left:212px;top:0;width:170px;height:60px">
+              <span class="agent-node__label">Knowledge agent</span>
+              <strong>Cards</strong>
+              <small>知识卡 · 来源引用</small>
+            </div>
+            <div class="agent-node agent-node--data agent-node--compact" style="left:422px;top:0;width:180px;height:60px">
+              <span class="agent-node__label">Shared IR</span>
+              <strong>KnowledgeIR</strong>
+              <small>主张 · 概念 · 公式 · 图证</small>
+            </div>
+            <div class="agent-node agent-node--role agent-node--compact" style="left:642px;top:0;width:160px;height:60px">
+              <span class="agent-node__label">Plan agent</span>
+              <strong>Outline</strong>
+              <small>主线 · 章节 / 单元</small>
+            </div>
+            <div class="agent-node agent-node--data agent-node--compact" style="left:842px;top:0;width:442px;height:60px">
+              <span class="agent-node__label">Shared task board</span>
+              <strong>章节 / 单元队列</strong>
+              <small>待派 · 执行中 · 待核 · 已通过</small>
+            </div>
+
+            <div class="agent-node agent-node--harness" style="left:0;top:108px;width:318px;height:340px">
+              <span class="agent-node__label">Harness / main agent</span>
+              <h3>主编</h3>
+              <p>读任务板，下发 Brief，收结果；<br>Reader 的建议也在这里做质量取舍。</p>
+              <div class="agent-actions">
+                <span class="agent-actions__label">可请求的动作</span>
+                <div><code>direct</code><span>一次派 1–8 节</span></div>
+                <div><code>read_ranges</code><span>补查原页</span></div>
+                <div><code>read_section</code><span>回看已写章节</span></div>
+                <div><code>inspect_figure</code><span>核对局部图</span></div>
+                <div><code>request_finish</code><span>检查交付条件</span></div>
+              </div>
+              <small class="agent-boundary">只提交动作：不直接写库、选供应商、删必写章节或自证通过。</small>
+            </div>
+
+            <div class="agent-node agent-node--worker agent-node--compact" style="left:380px;top:160px;width:260px;height:88px">
+              <span class="agent-node__label">Writer</span>
+              <h3>写手</h3>
+              <p>只拿本节 Brief 与证据；写正文、复习题。</p>
+            </div>
+            <div class="agent-node agent-node--worker agent-node--compact" style="left:675px;top:160px;width:220px;height:88px">
+              <span class="agent-node__label">Vision / Reasoner · 按需</span>
+              <h3>读图</h3>
+              <p>局部图 + 具体问题；返回图证与不确定项。</p>
+            </div>
+            <div class="agent-node agent-node--worker agent-node--compact" style="left:930px;top:160px;width:300px;height:88px">
+              <span class="agent-node__label">Audit</span>
+              <h3>审校</h3>
+              <p>独立核对来源与主张；问题交回，最多返修复核一轮。</p>
+            </div>
+
+            <div class="agent-node agent-node--reader" style="left:352px;top:376px;width:932px;height:92px">
+              <span class="agent-node__label">Reader / 试读员 · 非快速质量模式</span>
+              <h3>试读员</h3>
+              <p>只看成稿与可见图注；不看原页，也不看事实审核结论。反馈交给 Harness 做质量取舍。</p>
+            </div>
+
+            <div class="agents-state" style="left:0;top:492px;width:1284px;height:50px">
+              <span class="small-label">Shared local state</span>
+              <span class="agent-state-chip">SourceBlock</span>
+              <span class="agent-state-chip">KnowledgeIR</span>
+              <span class="agent-state-chip">章节 / 单元板</span>
+              <span class="agent-state-chip">审核问题</span>
+              <span class="agent-state-chip">版本</span>
+              <span class="agents-state__tail">LangGraph 检查点 · 请求账本 · 缓存</span>
+            </div>
+          </div>
+          <div class="slide-notes" hidden>
+            <p><strong>多 Agent 不是自由对话。</strong>这是一个由 LangGraph 编排、Harness 主导的角色化执行架构：模型可复用，但提示、工具权限和输出契约按角色隔离。</p>
+            <ul>
+              <li>Cards 把来源块变成知识卡和 KnowledgeIR；Outline 组织主线、章节或学习单元；任务进入共享的章节 / 单元队列。</li>
+              <li>Harness 不直接写完整章节：它读任务板，用 direct 一次派 1–8 节，或请求补查原页、回看已写章节、检查局部图。</li>
+              <li>普通笔记与课程 / 单元执行图共用 Writer、Vision、Audit 等角色；章节最多并发三章。Writer 写、Vision 按需看图、Audit 独立核对，发现问题最多返修并复核一轮。</li>
+              <li>Reader 只在均衡 / 精细等质量模式下运行，输入与事实审核隔离；它把阅读意见交回 Harness 做质量取舍。</li>
+              <li>所有角色围绕同一份本地共享状态协作：SourceBlock、KnowledgeIR、任务板、问题与版本；状态保存在本机，检查点和请求账本支撑续跑。</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 11 · Context management -->
+        <section class="slide slide--dark slide--context" data-title="上下文如何管理" data-section="Engineering · Context" hidden>
+          <div class="slide__top">
+            <span class="section-label">02 / Engineering · Context</span>
+            <span class="folio">11 / 13</span>
+          </div>
+          <header class="section-head">
+            <h2 class="title">上下文如何管理</h2>
+            <p class="head-note">完整状态留在本机；<br>每次调用只为当前 Agent、当前章节、当前问题组装一小包上下文。</p>
+          </header>
+          <div class="context-board" aria-label="上下文管理示意">
+            <svg class="context-wires" viewBox="0 0 1284 552" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <marker id="ctx-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#7cc3c7"></path></marker>
+                <marker id="ctx-arrow-soft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#bdb5a6"></path></marker>
+              </defs>
+              <path class="agent-wire agent-wire--teal" d="M300 160 H330" marker-end="url(#ctx-arrow-teal)"></path>
+              <path class="agent-wire agent-wire--teal" d="M546 190 H570" marker-end="url(#ctx-arrow-teal)"></path>
+              <path class="agent-wire agent-wire--soft agent-wire--dash" d="M570 372 H300" marker-end="url(#ctx-arrow-soft)"></path>
+              <text class="wire-label" x="435" y="367" text-anchor="middle">调用结果回写</text>
+            </svg>
+
+            <section class="ctx-panel" style="left:0;top:0;width:300px;height:364px">
+              <span class="agent-node__label">Local full state</span>
+              <h3>完整状态留在本机</h3>
+              <p>原文、完整章节、图证与历史不默认进入模型。</p>
+              <div class="ctx-state-list">
+                <div class="ctx-state-row"><code>SourceBlock</code><span>原页 · 页码 · 时间 · bbox</span></div>
+                <div class="ctx-state-row"><code>KnowledgeIR</code><span>主张 · 概念 · 公式 · 图证</span></div>
+                <div class="ctx-state-row"><code>章节 / 单元板</code><span>状态 · 版本 · 问题</span></div>
+                <div class="ctx-state-row"><code>审核 / 试读</code><span>事实问题 · 阅读意见</span></div>
+                <div class="ctx-state-row"><code>History</code><span>不可变版本</span></div>
+              </div>
+              <small class="ctx-note">上下文是一次性投影；调用结果回写本地状态。</small>
+            </section>
+
+            <section class="ctx-assembler" style="left:330px;top:64px;width:216px;height:228px">
+              <span class="agent-node__label">Context assembler</span>
+              <h3>每次调用<br>重新组装</h3>
+              <div class="ctx-tags">
+                <span>角色</span><span>章节</span><span>问题</span><span>预算</span>
+              </div>
+              <p>显式来源关系 · 按需回读 · 分批 / 摘要</p>
+            </section>
+
+            <section class="ctx-scope" style="left:570px;top:0;width:714px;height:364px" aria-label="角色作用域">
+              <div class="ctx-scope__head">
+                <span>角色</span><span>进入上下文的部分</span><span>隔离与边界</span>
+              </div>
+              <div class="ctx-scope__rows">
+                <div class="ctx-scope__row"><strong>Harness / 主编</strong><span>任务画像、章节索引、未决前 5、近期 4 条</span><span>全文默认不进；可按页 / 章节回读</span></div>
+                <div class="ctx-scope__row"><strong>Cards / Outline</strong><span>当前阶段选定的来源块与摘要</span><span>无关材料 / 章节不进入</span></div>
+                <div class="ctx-scope__row"><strong>Writer</strong><span>本节 Brief、关联知识卡、来源片段</span><span>不发送其他章节全文</span></div>
+                <div class="ctx-scope__row"><strong>Audit</strong><span>本节正文、核验批次、来源切片</span><span>独立批次；不看试读意见</span></div>
+                <div class="ctx-scope__row"><strong>Vision / Reasoner</strong><span>局部图 / 原页 + 单一问题（按需）</span><span>不接整章生成、不带全文</span></div>
+                <div class="ctx-scope__row"><strong>Reader / 试读员</strong><span>成稿、目录、可见图注、用途</span><span>不看原页、不看事实审核结论</span></div>
+              </div>
+            </section>
+
+            <section class="ctx-rules" style="left:0;top:386px;width:1284px;height:154px">
+              <article class="ctx-rule"><span class="ctx-rule__no">01</span><h3>预算</h3><p>默认窗口 32,768 / 输出 8,192；先扣输出与安全余量；主 Agent 单次输入 ≤ 9,200 tokens。</p></article>
+              <article class="ctx-rule"><span class="ctx-rule__no">02</span><h3>分批</h3><p>长段按位置拆；Reader 按主题分组，放不下先摘要；主证据不截断。</p></article>
+              <article class="ctx-rule"><span class="ctx-rule__no">03</span><h3>回读</h3><p>主编可按页、按章节补查；回看只用于衔接 / 去重，不新增引用权限。</p></article>
+              <article class="ctx-rule"><span class="ctx-rule__no">04</span><h3>显式</h3><p>SourceBlock → 知识卡 → 章节映射选证据；不靠整库向量近邻。</p></article>
+            </section>
+          </div>
+          <div class="slide-notes" hidden>
+            <p><strong>上下文不是一个无限增大的聊天历史。</strong>系统把完整材料与状态留在本地，每次调用重新组装一个范围明确的上下文包。</p>
+            <ul>
+              <li>主编每次只拿任务画像、章节索引、前 5 条未决问题和最近 4 条事件；输入上限取 9,200 tokens 与模型可用窗口的较小值。必要时可按页或按关键词回读。</li>
+              <li>Writer 只拿本节 Brief、关联知识卡和来源片段；Audit 按独立批次看本节正文、来源切片和核验问题；Vision 只拿局部图和具体问题；Reader 只看成稿、目录、可见图注和用途。</li>
+              <li>预算按角色配置：先预留输出和安全余量，再估算输入；优先移除可选字段，不截断主证据。不同角色和模型可分别设置窗口与输出上限。</li>
+              <li>长材料按位置切分；Reader 先分组、再模块汇总；内容完全一致时才复用缓存。质量报告可看到上下文输入峰值、分组和按需回读。</li>
+              <li>证据选择靠 SourceBlock、知识卡和章节映射的显式关系，不依赖向量近邻；回看已写章节只帮助衔接和去重，不能给正文新增来源权限。</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 12 · Engineering dossier -->
+        <section class="slide slide--dossier" data-title="工程底座" data-section="Engineering · Status" hidden>
+          <div class="slide__top">
+            <span class="section-label">02 / Engineering · Status</span>
+            <span class="folio">12 / 13</span>
+          </div>
+          <header class="section-head">
+            <h2 class="title">工程底座：<br><span class="fine">可交付，也知道边界。</span></h2>
+            <p class="head-note">已经具备完整的桌面与单用户部署路径；同时保留清晰的<span class="nowrap">产品边界</span>。</p>
+          </header>
+          <div class="dossier-metrics" aria-label="工程规模统计">
+            <div class="metric"><strong>89</strong><span>后端 Python 文件</span><small>object/*.py</small></div>
+            <div class="metric"><strong>101</strong><span>测试与辅助文件</span><small>tests/*.py</small></div>
+            <div class="metric"><strong>17</strong><span>项目文档</span><small>docs/**/*.md</small></div>
+            <div class="metric"><strong>10</strong><span>离线评测案例</span><small>evals/cases</small></div>
+          </div>
+          <div class="dossier-grid">
+            <section class="dossier-col">
+              <div class="dossier-col__head"><span class="small-label">Delivery</span></div>
+              <h3>已经具备的交付形态</h3>
+              <ul class="dossier-list">
+                <li>Windows 双击启动：Nota.cmd / start.cmd，复用已有 .venv</li>
+                <li>单用户 Docker + Caddy 部署；随附备份与清理脚本</li>
+                <li>静态前端与本地 KaTeX，离线可用；没有 Node 构建链</li>
+                <li>模型配置、任务状态与不可变修订统一落在本机数据目录</li>
+              </ul>
+            </section>
+            <section class="dossier-col dossier-col--limits">
+              <div class="dossier-col__head"><span class="small-label">Limits</span></div>
+              <h3>明确的使用边界</h3>
+              <ul class="dossier-list">
+                <li>单机单用户：没有账号、权限隔离或多人协作</li>
+                <li>PDF 导出依赖本机 Pandoc / XeLaTeX 与中文字体</li>
+                <li>长文档或图像密集型任务耗时高，建议预先拆分材料</li>
+                <li>模型 / ASR 调用会把相关材料发往外部；来源可核对不等于事实必然正确</li>
+              </ul>
+            </section>
+          </div>
+          <footer class="dossier-foot">统计口径：当前副本静态阅读；本次汇报未重新执行全量测试。</footer>
+          <div class="slide-notes" hidden>
+            <p><strong>成熟度判断：</strong>这已经不是一个“能生成”的 demo，而是有交付路径和工程底座的完整应用。</p>
+            <ul>
+              <li>规模：89 个后端 Python 文件、101 个测试/辅助文件、17 份文档、10 个黄金评测案例；数字来自当前副本。</li>
+              <li>交付：Windows 桌面启动、单用户 Docker/Caddy、备份与清理脚本、离线可用的静态前端。</li>
+              <li>边界：单机单用户；PDF 导出依赖本机排版工具；外部模型会接触材料；追溯不等于正确。</li>
+              <li>本次汇报没有重新跑全量测试，所以这里只报告工程现状，不把静态统计当作测试通过证明。</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 13 · Closing -->
+        <section class="slide slide--cover slide--closing" data-title="从能生成到敢使用" data-section="Outlook" hidden>
+          <div class="cover-left">
+            <header class="cover-top">
+              <span class="brandline" aria-label="Nota Knowledge OS">
+                <img src="assets/nota.svg" width="58" height="31" alt="">
+                <span class="wordmark"><b>NOTA</b><small>KNOWLEDGE OS</small></span>
+              </span>
+              <span class="cover-edition">Outlook / 03<br>Discussion</span>
+            </header>
+            <div class="closing-copy">
+              <p class="cover-kicker closing-kicker">From output to trust</p>
+              <h1>从「能生成」<br>到「<span class="accent">敢使用</span>」。</h1>
+              <p class="closing-sub">Nota 的长期价值，是把材料变成可核对、可修订、可继续使用的<span class="nowrap">知识资产</span>。</p>
+              <div class="next-steps">
+                <span class="next-steps__title">Discussion / 三个下一步建议</span>
+                <div class="next-step">
+                  <span class="next-step__no">01</span>
+                  <div><b>把可信与可读性写成指标</b><span>出处正确率 · 待核对项 · 可读性 / 复习实用性</span></div>
+                </div>
+                <div class="next-step">
+                  <span class="next-step__no">02</span>
+                  <div><b>把方法做成场景包</b><span>论文 / 课件 / 会议 = 模板 + 技能 + 输出样式</span></div>
+                </div>
+                <div class="next-step">
+                  <span class="next-step__no">03</span>
+                  <div><b>把第一次体验做短</b><span>样例材料 → 模型探测 → 第一次核对</span></div>
+                </div>
+              </div>
+              <p class="closing-principle">所有新增能力，都不应越过三条底线：来源绑定 · 人工可改 · 成本可预期。</p>
+            </div>
+            <footer class="cover-foot">
+              <span>Nota V5.5 · 产品与技术汇报</span>
+              <span class="folio">13 / 13</span>
+            </footer>
+          </div>
+          <div class="cover-right closing-right">
+            <div class="cover-art" aria-hidden="true">
+              <img src="assets/continuum.webp" width="1664" height="832" alt="">
+              <span class="dot"></span>
+            </div>
+            <div class="closing-mark">Open discussion<br>Q &amp; A</div>
+            <div class="closing-thanks"><strong>谢谢</strong><span>讨论 · 反馈 · 下一步</span></div>
+          </div>
+          <div class="slide-notes" hidden>
+            <p><strong>收束：</strong>Nota 要证明的不是“模型能写出一篇笔记”，而是“读者敢用、能改、能继续用”。</p>
+            <ul>
+              <li>三条底线：来源绑定、人工可改、成本可预期；任何新功能都不应越过它们。</li>
+              <li>三个建议：把可信与可读性做成可测指标；把方法与模板做成场景包；把从材料到第一次核对的路径缩短。</li>
+              <li>结束语：让每一次生成，都留下一条能回到证据的路。接下来进入 Q&amp;A。</li>
+            </ul>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="blackout" hidden aria-hidden="true"></div>
+
+  <div id="chrome">
+    <span class="chrome-brand"><img src="assets/nota.svg" alt=""><span>Nota / product brief</span></span>
+    <div class="progress" aria-hidden="true"><div class="progress__fill" id="progress-fill"></div></div>
+    <div class="chrome-controls" aria-label="演示控制">
+      <button class="control" id="btn-overview" type="button" aria-label="打开目录" title="目录 (O)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="6" height="6"/><rect x="14.5" y="3.5" width="6" height="6"/><rect x="3.5" y="14.5" width="6" height="6"/><rect x="14.5" y="14.5" width="6" height="6"/></svg>
+      </button>
+      <button class="control" id="btn-notes" type="button" aria-label="打开讲稿" aria-expanded="false" title="讲稿 (N)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5z"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg>
+      </button>
+      <button class="control" id="btn-fullscreen" type="button" aria-label="进入全屏" title="全屏 (F)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5H4.5V9M15 4.5h4.5V9M9 19.5H4.5V15M15 19.5h4.5V15"/></svg>
+      </button>
+      <button class="control control--wide" id="btn-prev" type="button" aria-label="上一页" title="上一页 (←)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>
+      </button>
+      <button class="control control--wide control--next" id="btn-next" type="button" aria-label="下一页" title="下一页 (→)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <aside id="notes-drawer" aria-label="演讲者讲稿" hidden>
+    <div class="notes-drawer__top">
+      <div>
+        <span class="small-label">Presenter notes</span>
+        <h2 id="notes-title">讲稿</h2>
+      </div>
+      <button class="notes-close" id="notes-close" type="button" aria-label="关闭讲稿">×</button>
+    </div>
+    <div class="notes-body" id="notes-body"></div>
+    <div class="notes-drawer__foot">
+      <span>按 <kbd>N</kbd> 关闭 · <kbd>←</kbd> <kbd>→</kbd> 翻页</span>
+      <span id="notes-page"></span>
+    </div>
+  </aside>
+
+  <dialog id="overview-dialog" aria-labelledby="overview-title">
+    <div class="dialog-paper overview-paper">
+      <div class="dialog-top">
+        <div>
+          <span class="small-label">Deck index</span>
+          <h2 id="overview-title">演示目录</h2>
+        </div>
+        <button class="dialog-close" id="overview-close" type="button" aria-label="关闭目录">×</button>
+      </div>
+      <div class="overview-grid" id="overview-grid"></div>
+      <div class="overview-keyhints">
+        <span><kbd>←</kbd> <kbd>→</kbd> 翻页</span>
+        <span><kbd>O</kbd> 目录</span>
+        <span><kbd>N</kbd> 讲稿</span>
+        <span><kbd>F</kbd> 全屏</span>
+        <span><kbd>B</kbd> 黑屏</span>
+        <span><kbd>Home</kbd> / <kbd>End</kbd> 首尾页</span>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <style>
+      body::after {
+        content: "这个演示需要启用 JavaScript 才能翻页。";
+        position: fixed;
+        inset: auto 24px 24px 24px;
+        z-index: 200;
+        padding: 14px 18px;
+        color: #141413;
+        background: #f7f2e7;
+        font: 16px/1.5 sans-serif;
+      }
+    </style>
+  </noscript>
+
+  <script src="deck.js"></script>
+</body>
+</html>
